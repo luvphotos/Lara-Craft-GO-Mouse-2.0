@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Builds LaraMouse.dll against YOUR copy of the game.
+    Pass the game's Managed folder:  dotnet build -p:GameManaged="/path/to/Managed"
+    The game's own DLLs are only used as references; nothing from them is copied here.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>LaraMouse</AssemblyName>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(GameManaged)</FrameworkPathOverride>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <Target Name="CheckGameManaged" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameManaged)' == '' Or !Exists('$(GameManaged)/UnityEngine.dll')"
+           Text="Set GameManaged to the game's Managed folder (the one containing UnityEngine.dll)." />
+  </Target>
+
+  <PropertyGroup>
+    <!-- Prefer the untouched original if the game was already patched once. -->
+    <GameAssembly Condition="Exists('$(GameManaged)/Assembly-CSharp.dll.original')">$(GameManaged)/Assembly-CSharp.dll.original</GameAssembly>
+    <GameAssembly Condition="'$(GameAssembly)' == ''">$(GameManaged)/Assembly-CSharp.dll</GameAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(GameManaged)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(GameManaged)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameManaged)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(GameManaged)/Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameAssembly)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

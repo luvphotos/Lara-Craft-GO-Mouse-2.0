@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>lcgo-mouse-move</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>Mouse-move for Lara Croft GO (unofficial)</Product>
+    <Copyright>Copyright (c) 2026 Cor</Copyright>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The built add-on to bundle inside the installer (set by the build scripts). -->
+    <AddonPath Condition="'$(AddonPath)' == ''">$(MSBuildThisFileDirectory)../../build/laramouse-bin/LaraMouse.dll</AddonPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(AddonPath)')">
+    <EmbeddedResource Include="$(AddonPath)" LogicalName="LaraMouse.dll" />
+  </ItemGroup>
+</Project>

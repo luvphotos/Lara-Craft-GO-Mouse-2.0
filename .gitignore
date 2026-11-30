@@ -1,0 +1,7 @@
+build/
+dist/
+bin/
+obj/
+*.dll
+*.original
+.DS_Store

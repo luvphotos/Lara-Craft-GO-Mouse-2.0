@@ -1,0 +1,39 @@
+Mouse-move for Lara Croft GO  (unofficial fan add-on)
+=====================================================
+
+Move your mouse, or slide a finger on your trackpad, and Lara steps that way.
+You don't need to click and drag.
+
+  - In a level, the pointer is hidden and moving the mouse moves Lara.
+  - Press M, or click, to get the normal pointer back.
+  - Press M again to go back to mouse-move.
+
+INSTALL
+  1. Install Lara Croft GO from Steam (the installer stops if it can't find it).
+  2. Quit the game.
+  3. Mac:      double-click "Install.command"
+     Windows:  double-click "Install.bat"
+
+UNINSTALL
+  Mac: double-click "Uninstall.command".   Windows: double-click "Uninstall.bat".
+  This restores the game's original file. Steam's "Verify integrity of game files"
+  also restores it.
+
+WHAT IT CHANGES
+  Only your own copy of the game: it backs up Assembly-CSharp.dll, adds one call
+  to the game's input code, and adds LaraMouse.dll next to it. Nothing is downloaded
+  or sent anywhere. The full source is on GitHub.
+
+FIRST RUN WARNINGS
+  These downloads aren't signed with a paid Apple or Microsoft developer certificate,
+  so your computer will ask you to confirm the first time:
+  Mac:      if macOS says it can't verify the file, open System Settings >
+            Privacy & Security, scroll down, and click "Open Anyway". You may need to
+            do this once for Install.command and once for the program in the bin folder.
+  Windows:  if you see "Windows protected your PC", click "More info" > "Run anyway".
+
+After a Steam update, run the installer again.
+
+This is a fan-made mod. It isn't made, approved or supported by the game's developers
+or publishers. Lara Croft and Lara Croft GO are trademarks of their respective owners.
+Use it at your own risk.
