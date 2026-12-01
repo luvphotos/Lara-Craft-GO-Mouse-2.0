@@ -15,7 +15,7 @@ using Mono.Cecil.Cil;
 // uninstall puts the original file back and removes LaraMouse.dll.
 // Only your own copy of the game is changed. Nothing is downloaded or sent anywhere.
 
-const string Version = "1.0.1";
+const string Version = "1.0.2";
 const string GameName = "Lara Croft GO";
 const string GameDll = "Assembly-CSharp.dll";
 const string BackupDll = "Assembly-CSharp.dll.original";

@@ -16,15 +16,13 @@ using UnityEngine;
 public static class LaraMouse
 {
     static bool enabled = true;
-    static bool init;
-    static Vector3 last;
     static Vector2 acc;
     static bool armed = true;
     static float lastActivity;
     static float lastMove = -10f;
     static MethodInfo moveMethod;
     static bool captured;
-    static float pixelsPerAxis = 10f; // "Mouse X/Y" units -> pixels; learned while the pointer is free
+    const float pixelsPerAxis = 10f;  // "Mouse X/Y" units -> pixels
     static int settleFrames;          // frames to ignore after locking/unlocking (the OS moves the pointer)
     static bool swallowing;           // hiding the click that brought the pointer back from the game
     static FieldInfo inputMethodField;
@@ -42,7 +40,6 @@ public static class LaraMouse
         UnityEngine.Cursor.visible = !on;
         UnityEngine.Cursor.lockState = on ? CursorLockMode.Locked : CursorLockMode.None;
         acc = Vector2.zero;
-        init = false;
         settleFrames = 4;
     }
 
@@ -106,22 +103,10 @@ public static class LaraMouse
             float ax = Input.GetAxisRaw("Mouse X");
             float ay = Input.GetAxisRaw("Mouse Y");
 
-            if (!captured)
-            {
-                // Pointer is free: never move Lara, just learn how mouse units map to pixels.
-                Vector3 p = Input.mousePosition;
-                if (settleFrames > 0) { settleFrames--; last = p; init = true; return; }
-                if (init)
-                {
-                    Vector2 pd = new Vector2(p.x - last.x, p.y - last.y);
-                    float a = Mathf.Sqrt(ax * ax + ay * ay);
-                    if (a > 0.05f && pd.magnitude > 2f)
-                        pixelsPerAxis = Mathf.Lerp(pixelsPerAxis, Mathf.Clamp(pd.magnitude / a, 0.5f, 200f), 0.2f);
-                }
-                last = p;
-                init = true;
-                return;
-            }
+            // Pointer is free: never move Lara. (The scale isn't re-measured here: the free
+            // pointer moves differently from the locked one, and a wrong scale made the first
+            // wobble of a swipe pick the direction.)
+            if (!captured) { if (settleFrames > 0) settleFrames--; return; }
 
             // Just locked: the OS jumps the pointer to the centre. Don't read that as a swipe.
             if (settleFrames > 0) { settleFrames--; acc = Vector2.zero; armed = true; return; }

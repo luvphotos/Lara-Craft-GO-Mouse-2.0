@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <AssemblyName>lcgo-mouse-move</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Product>Mouse-move for Lara Croft GO (unofficial)</Product>
     <Copyright>Copyright (c) 2026 Cor</Copyright>
     <ImplicitUsings>enable</ImplicitUsings>
